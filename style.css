@@ -1,0 +1,138 @@
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #ffffff;
+    margin: 0;
+}
+
+.calculator {
+    background: rgb(186, 255, 194);
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    width: 90%;
+    max-width: 600px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.input-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.input-row input {
+    flex: 1;
+    max-width: 200px;
+    color: red;
+}
+
+.input-row select {
+    width: 80px;
+    color: red;
+}
+
+.controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 10px;
+    color: red;
+}
+
+input, select, button {
+    padding: 10px;
+    margin: 5px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: 2px dashed red;
+    background-color: #c0ffc0;
+    text-align: center;
+    color: red;
+}
+
+button {
+    background-color: #c0ffc0;
+    cursor: pointer;
+    margin-top: 10px;
+    max-width: 160px;
+}
+
+button:hover {
+    background-color: #c0ffc0;
+}
+
+#result {
+    margin-top: 15px;
+    padding: 10px;
+    border: 2px dashed red;
+    border-radius: 10px;
+    text-align: left;
+    background-color: #c0ffc0;
+    font-size: 18px;
+    width: 525px;
+    height: 80px;
+}
+
+.error {
+    color: red;
+    font-size: 14px;
+}
+
+.history-entry {
+    opacity: 0.6;
+}
+
+.faded {
+    color: rgba(199, 61, 61, 0.849);
+    font-style: italic;
+}
+
+.result-box {
+    width: 350px;
+    height: 80px;
+    border: 1px solid #ccc;
+    padding: 5px;
+    font-family: monospace;
+    white-space: pre-line;
+    background-color: #f9f9f9;
+    overflow-y: auto;
+    color: red;
+}
+
+@media (max-width: 480px) {
+    .calculator {
+        width: 95%;
+        padding: 15px;
+    }
+
+    .input-row {
+        flex-direction: column;
+        align-items: center;
+        padding: 8px;
+    }
+
+    .input-row input, .input-row select {
+        max-width: 100%;
+        padding: 8px;
+    }
+
+    input, select, button {
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    #result, .result-box {
+        font-size: 16px;
+        width: 95%;
+        min-height: 50px;
+        text-align: center;
+        padding: 6px;
+    }
+
+
+}
