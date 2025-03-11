@@ -1,0 +1,32 @@
+<html>
+    <head>
+        <script src="script.js"></script>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <div class="container">
+            <div class="child">
+                <input type="text" id="number1" class=" number-box mar-padd"/>
+
+                <select id="operation" class="operation-button ">
+                    <option>+</option>
+                    <option>-</option>
+                    <option>*</option>
+                    <option>/</option>
+                </select>
+
+                <input type="text" id="number2" class=" number-box mar-padd"/>
+            </div>
+
+            <div class="child">
+                <button onclick="buttonOnClick()" class="button-container ">подсчитать</button>
+            </div>
+            <div class="child">
+                <div class="result " id="result">
+                    <p id="prev_res" class="prev-res"></p>
+                    <p id="cur_res" ></p>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>
