@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="styles.css"/>
+    <script src="script.js"></script>
+</head>
+<body>
+    <div class="app">
+        <div class="input">
+            <input class="input-number" id="num1" type="text" placeholder="123" pattern="^-?\d+(?:[.]\d+)?$">
+            <select id="operator" class="select-operator">
+                <option> + </option>
+                <option> - </option>
+                <option> * </option>
+                <option> / </option>
+            </select>
+            <input class="input-number" id="num2" type="text" placeholder="567" pattern="^-?\d+(?:[.]\d+)?$">
+        </div>
+        <br>
+        <button class="button-solve" onclick="calculate()">подсчитать</button>
+        <div class="history-result">
+            <div class="history" id="history"></div>
+            <div class="result" id="result"></div>
+        </div>
+    </div>
+</body>
+</html>
