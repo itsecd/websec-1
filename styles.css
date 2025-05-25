@@ -1,65 +1,73 @@
-*, .input-number:focus {
+*, input-number:focus {
     outline: none !important;
+    font-family:Arial, Helvetica, sans-serif;
+    font-weight: bold;
 }
 
-body {
-    font-family: Arial, Helvetica, sans-serif;
+.input-number::placeholder{
+    color: rgb(255, 98, 98);
 }
-
 .app {
-    background-color: #baffc2;
-    justify-content: center;
-    text-align: center;
-    border-radius: 5px;
-    width:fit-content;
     margin: 20px;
     padding: 5px;
+    background-color: #baffc2;
+    height: fit-content;
+    max-width: 600px;
+    border-radius: 10px;
+    align-items: center;
+    text-align: center;
 }
 
-.select-operator, .input-number, .button-solve, .history-result{
+.button-solve {
+    color: red;
+    background-color: #baffc2;
+    border: dashed red thin;
+    border-radius: 9px;
+    padding: 5px 30px;
+}
+
+.input-number, .select-operator, .history-result{
     background-color: #baffc2;
     color: red;
     border: dashed red thin;
     border-radius: 9px;
-    margin: 10px;
-    text-align: left;
-}
-
-.select-operator {
-    padding: 5px 40px 5px 10px;
-    appearance: auto;
+    padding: 5px 20px 5px 5px;
 }
 
 .input-number {
-    padding: 5px 0px 5px 10px;
+    margin: 0px 10px;
 }
 
-.button-solve {
-    padding: 5px 30px 5px 30px;
-    cursor: pointer;
-}
-
-.button-solve:active {
-    background-color: palegreen;
-}
-
-.result:empty {
-    padding: 9px 0px 9px 0px;
-}
-
-.history-result{
-    padding: 5px 0px 5px 10px;
-}
-
-.history-item {
-    color: indianred;
-}
-
-::placeholder {
-    color: red;
+.select-operator{
+    margin: 10px 20px;
 }
 
 .input-number:invalid {
     background-color: lightpink;
 }
 
+.history-result {
+    text-align: left;
+    margin: 20px;
+    padding: 10px;
+}
+
+.history-item {
+    color: indianred;
+}
+
+@media (max-width: 480px) {
+    .app{
+        margin: 20px 10px;
+        font-size: 18px;
+    }
+    .input {
+        display: flex;
+        flex-direction: column;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+    .input-number{
+        width: 100px;
+    }
+}

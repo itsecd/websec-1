@@ -18,7 +18,7 @@ function calculate() {
 
     if (!num1 || !num2 || isNaN(num1) || isNaN(num2)) {
         resultField.innerHTML = "<b class='error'>Ошибка: Введите корректные числа!</b>";
-        flag=1;
+        flag = 1;
         return;
     }
     
@@ -36,17 +36,19 @@ function calculate() {
             result = num1 * num2;
             break;
         case "/":
-            if (num2 === 0) {
+            if (Math.abs(num2)<Number.EPSILON) {
                 resultField.innerHTML = "<b class='error'>Ошибка: Деление на ноль!</b>";
+                flag = 1;
                 return;
             }
             result = num1 / num2;
             break;
         default:
             resultField.innerHTML = "<span class='error'>Ошибка: Некорректная операция!</span>";
+            flag = 1;
             return;
     }
     resultField.innerHTML = `${num1} ${operator} ${num2} = ${result}`;
     lastResult = `${num1} ${operator} ${num2} = ${result}`;
-    flag=0;
+    flag = 0;
 }
