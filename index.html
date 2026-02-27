@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Калькулятор</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="calc">
+      <div class="top">
+        <input class="field" id="num1" type="text" inputmode="decimal" />
+        <select class="operations" id="operations">
+          <option value="+">+</option>
+          <option value="-">-</option>
+          <option value="*">*</option>
+          <option value="/">/</option>
+        </select>
+        <input class="field" id="num2" type="text" inputmode="decimal" />
+      </div>
+      <div class="error-row" id="errorsRow">
+        <div class="error-text" id="errorsText"></div>
+      </div>
+      <div class="middle">
+        <button class="button" id="calcBtn" type="button">подсчитать</button>
+      </div>
+      <div class="bottom" id="history"></div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
