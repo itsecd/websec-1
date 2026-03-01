@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator Lab 1</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="calc-card">
+        <div class="input-row">
+            <div class="input-wrapper">
+                <input type="text" id="num1">
+                <div id="error1" class="error-text"></div>
+            </div>
+
+            <select id="operator">
+                <option value="+">+</option>
+                <option value="-">-</option>
+                <option value="*">*</option>
+                <option value="/">/</option>
+            </select>
+
+            <div class="input-wrapper">
+                <input type="text" id="num2">
+                <div id="error2" class="error-text"></div>
+            </div>
+        </div>
+
+        <button id="calc-btn" onclick="calculate()">подсчитать</button>
+
+        <div class="results-box" id="results-box">
+            <div id="history"></div>
+            <div id="current-res" class="current-res"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
