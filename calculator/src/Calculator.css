@@ -1,0 +1,206 @@
+.calculator-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    box-sizing: border-box;
+    font-family: Calibri, sans-serif;
+    font-size: 25px;
+    font-weight: normal;
+}
+
+.calculator-box {
+    background-color: #baffc2;
+    border-radius: 10px;
+    padding: 17px;
+    width: 100%;
+    max-width: 650px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.input-row {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: nowrap;
+    width: 100%;
+}
+
+.number-input {
+    flex: 1;
+    padding: 10px 15px;
+    border: 2px dashed #f22f24;
+    border-radius: 15px;
+    color: #f22f24;
+    font-size: 25px;
+    font-weight: normal;
+    outline: none;
+    transition: all 0.3s;
+    min-width: 0;
+    background-color: transparent;
+    font-family: Calibri, sans-serif;
+}
+
+.number-input:focus {
+    border-color: #f22f24;
+}
+
+.number-input.error {
+    border-color: #ff0000;
+    background-color: rgba(255, 0, 0, 0.1);
+    animation: shake 0.3s;
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-5px);
+    }
+
+    75% {
+        transform: translateX(5px);
+    }
+}
+
+.error-text {
+    color: #ff0000;
+    font-size: 14px;
+    margin-top: 5px;
+    text-align: center;
+    min-height: 20px;
+    font-family: Calibri, sans-serif;
+    font-weight: normal;
+}
+
+.operation-select {
+    padding: 10px 11px;
+    width: 15%;
+    border: 2px dashed #f22f24;
+    border-radius: 15px;
+    color: #f22f24;
+    font-size: 25px;
+    font-weight: normal;
+    cursor: pointer;
+    outline: none;
+    flex-shrink: 0;
+    white-space: nowrap;
+    background-color: transparent;
+    text-align: left;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 24 24' fill='none' stroke='%23f22f24' stroke-width='1'%3E%3Cpolyline points='4 7 12 18 20 7'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    background-size: 30px 30px;
+    font-family: Calibri, sans-serif;
+    
+}
+
+.calculate-button {
+    width: 30%;
+    padding: 10px;
+    margin-bottom: 30px;
+    margin-left: auto;
+    margin-right: auto;
+    border: 2px dashed #f22f24;
+    border-radius: 15px;
+    background-color: transparent;
+    color: #f22f24;
+    font-size: 25px;
+    font-weight: normal;    
+    cursor: pointer;
+    transition: all 0.3s;
+    text-transform: lowercase;
+    display: block;
+    font-family: Calibri, sans-serif;
+    line-height: 1;
+}
+
+.calculate-button:hover {
+    transform: translateY(-2px);
+}
+
+.calculate-button:active {
+    transform: translateY(0);
+}
+
+.results-box {
+    border: 2px dashed #f22f24;
+    border-radius: 10px;
+    padding: 20px;
+    min-height: 50px;
+    margin-bottom: 5px;
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+
+.placeholder-text {
+    color: #f22f24;
+    opacity: 0.6;
+    text-align: center;
+    padding: 30px 0;
+    font-family: Calibri, sans-serif;
+    font-size: 25px;
+    font-weight: normal;
+}
+
+.error-message {
+    color: #f22f24;
+    font-weight: normal;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    font-family: Calibri, sans-serif;
+    text-align: center;
+    font-size: 25px;
+}
+
+.result-item {
+    color: #f22f24;
+    font-weight: normal;
+    padding: 4px 0;
+    opacity: 0.5;
+    transition: opacity 0.3s;
+    font-size: 25px;
+    font-family: Calibri, sans-serif;
+    text-align: left;
+}
+
+.result-item:last-child {
+    opacity: 1;
+    color: #f22f24;
+    font-size: 25px;
+}
+
+@media (max-width: 600px) {
+    .input-row {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .number-input,
+    .operation-select {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .operation-select {
+        width: 40%;
+    }
+
+    .calculate-button {
+        width: 70%;
+    }
+}
