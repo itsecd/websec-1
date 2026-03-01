@@ -4,17 +4,22 @@
         <meta charset="UTF-8">
         <title>Калькулятор</title>
         <link rel="stylesheet" href="style.css">
-        <script src="script.js"></script>
+        <script src="script.js" defer></script>
     </head>
     <body>
-        <div class="calculate-box">
-
-        </div>
-        <div class="button">
-
-        </div>
-        <div class="result-area">
-
+        <div class="main-block">
+            <div class="calculate-box">
+                <input id="input1" class="red-border" type="number" placeholder="0">
+                <select id="operation" class="red-border">
+                    <option value="+">+</option>
+                    <option value="-">-</option>
+                    <option value="*">*</option>
+                    <option value="/">/</option>
+                </select>
+                <input id="input2" class="red-border" type="number" placeholder="0">
+            </div>
+            <button id="button" class="button red-border"><b>подсчитать</b></button>
+            <div id="result" class="result-area red-border"></div>
         </div>
     </body>
 </html>
