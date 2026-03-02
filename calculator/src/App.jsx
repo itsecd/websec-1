@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import './Calculator.css';
+import './App.css';
 
 function Calculator() {
     const [number1, setNumber1] = useState('');
@@ -8,24 +8,15 @@ function Calculator() {
     const [results, setResults] = useState([]);
     const [error, setError] = useState('');
 
-    const isValidNumber = (value) => {
-        return value !== '' && !isNaN(parseFloat(value));
-    };
-
     const calculate = () => {
         setError('');
 
-        if (!isValidNumber(number1) || !isValidNumber(number2)) {
-            setError('ОШИБКА: введите корректные числа в оба поля');
-            return;
-        }
 
-        
         const num1 = parseFloat(number1);
         const num2 = parseFloat(number2);
         let result;
 
-        
+
         switch (operation) {
             case '+':
                 result = num1 + num2;
@@ -53,21 +44,18 @@ function Calculator() {
     };
 
 
-    
     return (
         <div className="calculator-container">
             <div className="calculator-box">
-                {}
                 <div className="input-row">
                     <input
-                        type="text"
+                        type="number"
                         value={number1}
                         onChange={(e) => setNumber1(e.target.value)}
                         placeholder="Введите число"
                         className="number-input"
                     />
 
-                    {}
                     <select
                         value={operation}
                         onChange={(e) => setOperation(e.target.value)}
@@ -79,9 +67,8 @@ function Calculator() {
                         <option value="/">÷</option>
                     </select>
 
-                    {}
                     <input
-                        type="text"
+                        type="number"
                         value={number2}
                         onChange={(e) => setNumber2(e.target.value)}
                         placeholder="Введите число"
@@ -89,12 +76,9 @@ function Calculator() {
                     />
                 </div>
 
-                {}
                 <button onClick={calculate} className="calculate-button">
                     подсчитать
                 </button>
-
-                { }
                 <div className="results-box">
                     {error && <div className="error-message">{error}</div>}
 
