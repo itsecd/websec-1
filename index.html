@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Лабораторная работа №1 - Калькулятор</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="main-container">
+        <div class="controls-row">
+            <div class="input-block">
+                <input type="text" id="number1" placeholder="Число 1">
+                <span id="error-msg1" class="error-hint">Некорректный ввод</span>
+            </div>
+
+            <select id="operation">
+                <option value="+">+</option>
+                <option value="-">-</option>
+                <option value="*">*</option>
+                <option value="/">/</option>
+            </select>
+
+            <div class="input-block">
+                <input type="text" id="number2" placeholder="Число 2">
+                <span id="error-msg2" class="error-hint">Некорректный ввод</span>
+            </div>
+        </div>
+
+        <div class="button-row">
+            <button onclick="doCalculation()">подсчитать</button>
+        </div>
+
+        <div id="history-box" class="history-container">
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
