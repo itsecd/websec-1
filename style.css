@@ -1,0 +1,44 @@
+.input{
+    border: red dashed 1px;
+    border-radius: 5px;
+    margin: 10px;
+    background-color: rgb(195, 255, 192);;
+    color: red; 
+    text-align: center;
+    outline: none;
+}
+
+.gridBox{
+    display: grid;
+    grid-template-columns: auto 60px auto;
+}
+
+.bigGreenBox{
+    background-color: rgb(195, 255, 192);
+    border-radius: 15px;
+    width: 450px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.resultBox{
+    border: 1px dashed red;
+    border-radius: 5px;
+    margin: 10px;
+    width: 90%;
+}
+
+.resultPale, .result{
+    margin: 7px;
+    font-size: 16px;
+}
+
+.resultPale{
+    color: rgb(238, 177, 177);
+}
+
+.result{
+    color: red;  
+}
