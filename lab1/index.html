@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="calculator">
+        <div class="input-row">
+            <input type="text" id="num1" value="123" placeholder="Число 1">
+            <select id="operation">
+                <option value="+">+</option>
+                <option value="-">-</option>
+                <option value="*">*</option>
+                <option value="/">/</option>
+            </select>
+            <input type="text" id="num2" value="567" placeholder="Число 2">
+        </div>
+        
+        <button id="calculate">подсчитать</button>
+        
+        <div class="history" id="history">
+            <div class="history-item dim">123 * 567 = 69741</div>
+            <div class="history-item dim">123 + 567 = 690</div>
+        </div>
+        
+        <div class="current-result" id="currentResult">
+            123 * 567 = 69741
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
