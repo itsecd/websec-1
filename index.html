@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div class="box">
+
+        <div class="gridBox">
+
+            <div class="field">
+                <input type="text" id="value1" class="input">
+                <div class="error" id="error1"></div>
+            </div>
+
+            <div class="field operationField">
+                <select id="operation" class="input">
+                    <option>+</option>
+                    <option>-</option>
+                    <option>*</option>
+                    <option>/</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <input type="text" id="value2" class="input">
+                <div class="error" id="error2"></div>
+            </div>
+
+        </div>
+
+        <div class="flexBox">
+            <button class="input button" onclick="Click()">
+                подсчитать
+            </button>
+        </div>
+
+        <div id="result" class="input resultBox"></div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
