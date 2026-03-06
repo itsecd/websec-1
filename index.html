@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="calculator">
+        
+        <div class="input-group">
+            <input type="text" id="num1" placeholder="Число 1">
+            
+            <select id="operation">
+                <option value="+">+</option>
+                <option value="-">-</option>
+                <option value="*">*</option>
+                <option value="/">/</option>
+            </select>
+            
+            <input type="text" id="num2" placeholder="Число 2">
+        </div>
+        
+        <button id="calculateBtn">подсчитать</button>
+        
+        <div id="error" class="error"></div>
+        <div id="result" class="result"></div>
+    </div>
+</body>
+</html>
