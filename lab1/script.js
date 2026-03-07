@@ -9,102 +9,76 @@ let history = [
     '123 * 567 = 69741',
     '123 + 567 = 690'
 ];
+let currentResult = '123 * 567 = 69741';
 
-function updateHistory() {
+function updateDisplay() {
     historyDiv.innerHTML = history
-        .map(item => `<div class="history-item dim">${item}</div>`)
+        .map(item => `<div class="history-item">${item}</div>`)
         .join('');
+    currentResultDiv.textContent = currentResult;
 }
 
-function showError(inputElement, message) {
-    inputElement.classList.add('error');
-    
-    const existingError = document.querySelector('.error-message');
-    if (existingError) existingError.remove();
-    
-    const errorDiv = document.createElement('div');
-    errorDiv.className = 'error-message';
-    errorDiv.textContent = message;
-    currentResultDiv.parentNode.insertBefore(errorDiv, currentResultDiv.nextSibling);
+function showError(input, message) {
+    input.classList.add('error');
+    const oldMsg = document.querySelector('.error-message');
+    if (oldMsg) oldMsg.remove();
+    const msg = document.createElement('div');
+    msg.className = 'error-message';
+    msg.textContent = message;
+    currentResultDiv.parentNode.insertBefore(msg, currentResultDiv);
 }
 
 function clearErrors() {
     document.querySelectorAll('input').forEach(input => input.classList.remove('error'));
-    const existingError = document.querySelector('.error-message');
-    if (existingError) existingError.remove();
+    const oldMsg = document.querySelector('.error-message');
+    if (oldMsg) oldMsg.remove();
 }
 
-function validateNumber(value, inputElement) {
-    if (value.trim() === '') {
-        showError(inputElement, 'Поле не может быть пустым');
-        return false;
-    }
-    const num = Number(value);
-    if (isNaN(num)) {
-        showError(inputElement, 'Введите корректное число');
+function validateNumber(value, input) {
+    if (value === '') {
+        showError(input, 'Введите число');
         return false;
     }
     return true;
 }
 
-function calculate() {
+calculateBtn.addEventListener('click', () => {
     clearErrors();
     
-    const num1Str = num1Input.value;
-    const num2Str = num2Input.value;
+    const num1 = num1Input.value;
+    const num2 = num2Input.value;
     const operation = operationSelect.value;
     
-    let isValid = true;
-    
-    if (!validateNumber(num1Str, num1Input)) isValid = false;
-    if (!validateNumber(num2Str, num2Input)) isValid = false;
+    const isValid = validateNumber(num1, num1Input) && validateNumber(num2, num2Input);
     
     if (!isValid) return;
     
-    const num1 = Number(num1Str);
-    const num2 = Number(num2Str);
+    const a = Number(num1);
+    const b = Number(num2);
     let result;
-    let operationSymbol = operation;
     
     switch(operation) {
-        case '+':
-            result = num1 + num2;
-            break;
-        case '-':
-            result = num1 - num2;
-            break;
-        case '*':
-            result = num1 * num2;
-            break;
-        case '/':
-            if (num2 === 0) {
-                showError(num2Input, 'Деление на ноль невозможно');
+        case '+': result = a + b; break;
+        case '-': result = a - b; break;
+        case '*': result = a * b; break;
+        case '/': 
+            if (b === 0) {
+                showError(num2Input, 'На ноль делить нельзя');
                 return;
             }
-            result = num1 / num2;
+            result = a / b;
             break;
-        default:
-            return;
     }
     
     result = Number.isInteger(result) ? result : Number(result.toFixed(2));
     
-    const resultString = `${num1} ${operationSymbol} ${num2} = ${result}`;
+    const newEntry = `${a} ${operation} ${b} = ${result}`;
     
-    history.push(resultString);
-    if (history.length > 5) history.shift();
+    history.push(newEntry);
+    if (history.length > 3) history.shift();
+    currentResult = newEntry;
     
-    updateHistory();
-    currentResultDiv.textContent = resultString;
-}
+    updateDisplay();
+});
 
-function validateInput(e) {
-    this.value = this.value.replace(/[^0-9.-]/g, '');
-}
-
-num1Input.addEventListener('input', validateInput);
-num2Input.addEventListener('input', validateInput);
-
-calculateBtn.addEventListener('click', calculate);
-
-updateHistory();
+updateDisplay();

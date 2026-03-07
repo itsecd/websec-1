@@ -128,115 +128,110 @@
             color: #ff3333;
             opacity: 0.4;
         }
+
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
     </style>
 </head>
 <body>
     <div class="calculator">
         <div class="input-row">
-            <input type="text" id="num1" value="123">
+            <input type="number" id="num1" value="123">
             <select id="operation">
                 <option value="+">+</option>
                 <option value="-">-</option>
                 <option value="*" selected>*</option>
                 <option value="/">/</option>
             </select>
-            <input type="text" id="num2" value="567">
+            <input type="number" id="num2" value="567">
         </div>
         
         <button id="calculate">подсчитать</button>
         
         <div class="history-container">
             <div class="history-item" id="historyItem">123 * 567 = 69741</div>
-            <div class="result" id="result">123 * 567 = 69741</div>
+            <div class="result" id="currentResult">123 * 567 = 69741</div>
         </div>
     </div>
 
     <script>
-        const num1 = document.getElementById('num1');
-        const num2 = document.getElementById('num2');
-        const op = document.getElementById('operation');
-        const btn = document.getElementById('calculate');
+        const num1Input = document.getElementById('num1');
+        const num2Input = document.getElementById('num2');
+        const operationSelect = document.getElementById('operation');
+        const calculateBtn = document.getElementById('calculate');
         const historyItem = document.getElementById('historyItem');
-        const resultDiv = document.getElementById('result');
+        const currentResultDiv = document.getElementById('currentResult');
 
         let lastHistory = '123 * 567 = 69741';
         let currentResult = '123 * 567 = 69741';
 
-        function showError(input, msg) {
+        function showError(input, message) {
             input.classList.add('error');
-            const old = document.querySelector('.error-message');
-            if (old) old.remove();
-            const err = document.createElement('div');
-            err.className = 'error-message';
-            err.textContent = msg;
-            document.querySelector('.history-container').parentNode.insertBefore(err, document.querySelector('.history-container').nextSibling);
+            const oldMsg = document.querySelector('.error-message');
+            if (oldMsg) oldMsg.remove();
+            const msg = document.createElement('div');
+            msg.className = 'error-message';
+            msg.textContent = message;
+            document.querySelector('.history-container').parentNode.insertBefore(msg, document.querySelector('.history-container').nextSibling);
         }
 
         function clearErrors() {
-            document.querySelectorAll('input').forEach(i => i.classList.remove('error'));
-            const old = document.querySelector('.error-message');
-            if (old) old.remove();
+            document.querySelectorAll('input').forEach(input => input.classList.remove('error'));
+            const oldMsg = document.querySelector('.error-message');
+            if (oldMsg) oldMsg.remove();
         }
 
-        btn.addEventListener('click', () => {
+        function validateNumber(value, input) {
+            if (value === '') {
+                showError(input, 'Введите число');
+                return false;
+            }
+            return true;
+        }
+
+        calculateBtn.addEventListener('click', () => {
             clearErrors();
             
-            const a = num1.value.trim();
-            const b = num2.value.trim();
-            const operation = op.value;
-
-            if (!a) {
-                showError(num1, 'Введите число');
-                return;
-            }
-            if (!b) {
-                showError(num2, 'Введите число');
-                return;
-            }
-
-            const numA = Number(a);
-            const numB = Number(b);
-
-            if (isNaN(numA)) {
-                showError(num1, 'Некорректное число');
-                return;
-            }
-            if (isNaN(numB)) {
-                showError(num2, 'Некорректное число');
-                return;
-            }
-
+            const num1 = num1Input.value;
+            const num2 = num2Input.value;
+            const operation = operationSelect.value;
+            
+            const isValid = validateNumber(num1, num1Input) && validateNumber(num2, num2Input);
+            
+            if (!isValid) return;
+            
+            const a = Number(num1);
+            const b = Number(num2);
             let result;
+            
             switch(operation) {
-                case '+': result = numA + numB; break;
-                case '-': result = numA - numB; break;
-                case '*': result = numA * numB; break;
+                case '+': result = a + b; break;
+                case '-': result = a - b; break;
+                case '*': result = a * b; break;
                 case '/': 
-                    if (numB === 0) {
-                        showError(num2, 'Деление на ноль');
+                    if (b === 0) {
+                        showError(num2Input, 'На ноль делить нельзя');
                         return;
                     }
-                    result = numA / numB;
+                    result = a / b;
                     break;
             }
-
+            
             result = Number.isInteger(result) ? result : Number(result.toFixed(2));
             
-            const newEntry = `${numA} ${operation} ${numB} = ${result}`;
+            const newEntry = `${a} ${operation} ${b} = ${result}`;
             
             lastHistory = currentResult;
             currentResult = newEntry;
             
             historyItem.textContent = lastHistory;
-            resultDiv.textContent = currentResult;
-        });
-
-        num1.addEventListener('input', function() {
-            this.value = this.value.replace(/[^0-9.-]/g, '');
-        });
-
-        num2.addEventListener('input', function() {
-            this.value = this.value.replace(/[^0-9.-]/g, '');
+            currentResultDiv.textContent = currentResult;
         });
     </script>
 </body>
