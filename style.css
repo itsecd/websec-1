@@ -59,7 +59,7 @@ button {
     background: transparent;
     border: 1px dashed #d73232;
     border-radius: 8px;
-    padding: 6px 30px;
+    padding: 6px 29px;
     color: #d73232;
     font-size: 12px;
     font-weight: bold;
@@ -78,12 +78,19 @@ button {
 .result {
     border: 1px dashed #d67b7b;
     border-radius: 8px;        
-    padding: 8px;             
+    padding: 10px;             
     min-height: 46px;         
     color: #d64b4b;
     display: flex;
     flex-direction: column;
-    gap: 3px;                 
+    gap: 12px;                 
     font-size: 13px;            
     
 }
+
+.old-calc {
+    opacity: 0.6;
+    font-size: 13px;
+}
+
+
