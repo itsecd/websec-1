@@ -4,33 +4,240 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Калькулятор</title>
-    <link rel="stylesheet" href="styles.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #e0e0e0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .calculator {
+            background-color: #d4f0d4;
+            width: 100%;
+            max-width: 520px;
+            padding: 30px;
+            border-radius: 20px;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+
+        .input-row input {
+            flex: 1;
+            min-width: 0;
+            padding: 15px 10px;
+            background-color: #d4f0d4;
+            border: 3px dashed #ff3333;
+            border-radius: 15px;
+            color: #ff3333;
+            font-size: 28px;
+            font-family: 'Courier New', monospace;
+            text-align: center;
+            font-weight: bold;
+            outline: none;
+        }
+
+        .input-row select {
+            width: 80px;
+            padding: 15px 5px;
+            background-color: #d4f0d4;
+            border: 3px dashed #ff3333;
+            border-radius: 15px;
+            color: #ff3333;
+            font-size: 28px;
+            font-family: 'Courier New', monospace;
+            text-align: center;
+            font-weight: bold;
+            outline: none;
+            cursor: pointer;
+        }
+
+        button {
+            width: 200px;
+            margin: 0 auto 25px auto;
+            display: block;
+            padding: 12px;
+            background-color: #d4f0d4;
+            border: 3px dashed #ff3333;
+            border-radius: 30px;
+            color: #ff3333;
+            font-size: 24px;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: lowercase;
+        }
+
+        button:hover {
+            background-color: #ff3333;
+            color: #d4f0d4;
+        }
+
+        .history-container {
+            border: 3px dashed #ff3333;
+            border-radius: 15px;
+            padding: 15px;
+        }
+
+        .history-item {
+            color: #ff3333;
+            font-size: 26px;
+            padding: 3px 0;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            opacity: 0.6;
+            text-align: left;
+        }
+
+        .result {
+            color: #ff3333;
+            font-size: 30px;
+            font-weight: bold;
+            padding: 3px 0 0 0;
+            font-family: 'Courier New', monospace;
+            text-align: left;
+        }
+
+        input.error {
+            background-color: #ffd0d0;
+        }
+
+        .error-message {
+            color: #ff3333;
+            font-size: 20px;
+            text-align: center;
+            margin-top: 12px;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+        }
+
+        ::placeholder {
+            color: #ff3333;
+            opacity: 0.4;
+        }
+    </style>
 </head>
 <body>
     <div class="calculator">
         <div class="input-row">
-            <input type="text" id="num1" value="123" placeholder="Число 1">
+            <input type="text" id="num1" value="123">
             <select id="operation">
                 <option value="+">+</option>
                 <option value="-">-</option>
-                <option value="*">*</option>
+                <option value="*" selected>*</option>
                 <option value="/">/</option>
             </select>
-            <input type="text" id="num2" value="567" placeholder="Число 2">
+            <input type="text" id="num2" value="567">
         </div>
         
         <button id="calculate">подсчитать</button>
         
-        <div class="history" id="history">
-            <div class="history-item dim">123 * 567 = 69741</div>
-            <div class="history-item dim">123 + 567 = 690</div>
-        </div>
-        
-        <div class="current-result" id="currentResult">
-            123 * 567 = 69741
+        <div class="history-container">
+            <div class="history-item" id="historyItem">123 * 567 = 69741</div>
+            <div class="result" id="result">123 * 567 = 69741</div>
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <script>
+        const num1 = document.getElementById('num1');
+        const num2 = document.getElementById('num2');
+        const op = document.getElementById('operation');
+        const btn = document.getElementById('calculate');
+        const historyItem = document.getElementById('historyItem');
+        const resultDiv = document.getElementById('result');
+
+        let lastHistory = '123 * 567 = 69741';
+        let currentResult = '123 * 567 = 69741';
+
+        function showError(input, msg) {
+            input.classList.add('error');
+            const old = document.querySelector('.error-message');
+            if (old) old.remove();
+            const err = document.createElement('div');
+            err.className = 'error-message';
+            err.textContent = msg;
+            document.querySelector('.history-container').parentNode.insertBefore(err, document.querySelector('.history-container').nextSibling);
+        }
+
+        function clearErrors() {
+            document.querySelectorAll('input').forEach(i => i.classList.remove('error'));
+            const old = document.querySelector('.error-message');
+            if (old) old.remove();
+        }
+
+        btn.addEventListener('click', () => {
+            clearErrors();
+            
+            const a = num1.value.trim();
+            const b = num2.value.trim();
+            const operation = op.value;
+
+            if (!a) {
+                showError(num1, 'Введите число');
+                return;
+            }
+            if (!b) {
+                showError(num2, 'Введите число');
+                return;
+            }
+
+            const numA = Number(a);
+            const numB = Number(b);
+
+            if (isNaN(numA)) {
+                showError(num1, 'Некорректное число');
+                return;
+            }
+            if (isNaN(numB)) {
+                showError(num2, 'Некорректное число');
+                return;
+            }
+
+            let result;
+            switch(operation) {
+                case '+': result = numA + numB; break;
+                case '-': result = numA - numB; break;
+                case '*': result = numA * numB; break;
+                case '/': 
+                    if (numB === 0) {
+                        showError(num2, 'Деление на ноль');
+                        return;
+                    }
+                    result = numA / numB;
+                    break;
+            }
+
+            result = Number.isInteger(result) ? result : Number(result.toFixed(2));
+            
+            const newEntry = `${numA} ${operation} ${numB} = ${result}`;
+            
+            lastHistory = currentResult;
+            currentResult = newEntry;
+            
+            historyItem.textContent = lastHistory;
+            resultDiv.textContent = currentResult;
+        });
+
+        num1.addEventListener('input', function() {
+            this.value = this.value.replace(/[^0-9.-]/g, '');
+        });
+
+        num2.addEventListener('input', function() {
+            this.value = this.value.replace(/[^0-9.-]/g, '');
+        });
+    </script>
 </body>
 </html>
