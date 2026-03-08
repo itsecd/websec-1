@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="calculator">
+        <h1 class="calculator__title">Калькулятор</h1>
+
+        <div class="calculator__inputs">
+            <div class="calculator__field">
+                <input type="text" id="num1" class="calculator__input" placeholder="Число 1">
+                <span class="calculator__error" id="error1"></span>
+            </div>
+
+            <div class="calculator__operation">
+                <select id="operation" class="calculator__select">
+                    <option value="+">+</option>
+                    <option value="-">−</option>
+                    <option value="*">×</option>
+                    <option value="/">÷</option>
+                </select>
+            </div>
+
+            <div class="calculator__field">
+                <input type="text" id="num2" class="calculator__input" placeholder="Число 2">
+                <span class="calculator__error" id="error2"></span>
+            </div>
+        </div>
+
+        <button id="calculate" class="calculator__button">=</button>
+
+        <div class="calculator__result-area">
+            <div class="calculator__history" id="history"></div>
+            <div class="calculator__result" id="result">Результат</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
