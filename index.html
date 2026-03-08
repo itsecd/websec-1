@@ -8,8 +8,7 @@
 <body>
 <div class="calculator">
     <div class="grid-elem">
-        <input id="operand1" type="text" placeholder="123">
-        <div id="error1" class="error-message"></div>
+        <input id="operand1" type="number" placeholder="123">
     </div>
 
     <div class="grid-elem select-wrapper">
@@ -22,14 +21,17 @@
     </div>
 
     <div class="grid-elem">
-        <input id="operand2" type="text" placeholder="567">
-        <div id="error2" class="error-message"></div>
+        <input id="operand2" type="number" placeholder="567">
     </div>
 
     <button id="calculate" class="grid-elem">подсчитать</button>
 
     <div id="results" class="grid-elem">
-        <!-- Здесь будет история вычислений -->
+    </div>
+
+    <div id="errors" class="grid-elem">
+        <div id="error1" class="error-message"></div>
+        <div id="error2" class="error-message"></div>
     </div>
 </div>
 

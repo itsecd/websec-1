@@ -7,23 +7,15 @@ const resultsDiv = document.getElementById("results");
 const error1 = document.getElementById("error1");
 const error2 = document.getElementById("error2");
 
+const elementsOk = operand1 && operand2 && operation && calculateBtn && resultsDiv && error1 && error2;
+
 const MAX_HISTORY = 3;
 
-function cleanInput(e) {
-    const v = e.target.value;
-    if (v.length > 1 && v.startsWith("0") && v[1] !== ".") {
-        e.target.value = v.replace(/^0+/, "0");
-    }
-}
-
-operand1.addEventListener("input", cleanInput);
-operand2.addEventListener("input", cleanInput);
-
-function validateInput(input, errorElement) {
+function validateInput(input, errorElement, emptyMessage) {
     const value = input.value.trim();
 
     if (value === "") {
-        errorElement.textContent = "Поле не должно быть пустым";
+        errorElement.textContent = emptyMessage;
         input.classList.add("error");
         return false;
     }
@@ -40,8 +32,13 @@ function validateInput(input, errorElement) {
 }
 
 function calculate() {
-    const isValid1 = validateInput(operand1, error1);
-    const isValid2 = validateInput(operand2, error2);
+    if (!elementsOk) {
+        console.error("Не все элементы формы найдены в DOM");
+        return;
+    }
+
+    const isValid1 = validateInput(operand1, error1, "Первое поле не должно быть пустым");
+    const isValid2 = validateInput(operand2, error2, "Второе поле не должно быть пустым");
 
     if (!isValid1 || !isValid2) return;
 
@@ -88,9 +85,16 @@ function calculate() {
 
     resultsDiv.prepend(div);
 
-    while (resultsDiv.children.length > MAX_HISTORY) {
-        resultsDiv.removeChild(resultsDiv.lastElementChild);
+    let items = Array.from(resultsDiv.children).filter(
+        (node) => node.nodeType === Node.ELEMENT_NODE
+    );
+    while (items.length > MAX_HISTORY) {
+        const last = items[items.length - 1];
+        resultsDiv.removeChild(last);
+        items = items.slice(0, -1);
     }
 }
 
-calculateBtn.addEventListener("click", calculate);
+if (elementsOk) {
+    calculateBtn.addEventListener("click", calculate);
+}
