@@ -2,7 +2,6 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
 }
 
 body {
@@ -10,126 +9,125 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: #f5f5f5;
+    background-color: #e0e0e0;
+    font-family: 'Courier New', monospace;
 }
 
 .calculator {
-    background-color: white;
-    border-radius: 12px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-    padding: 24px;
+    background-color: #d4f0d4;
     width: 100%;
-    max-width: 500px;
-    margin: 20px;
+    max-width: 520px;
+    padding: 30px;
+    border-radius: 20px;
 }
 
 .input-row {
     display: flex;
-    gap: 10px;
+    gap: 12px;
     margin-bottom: 20px;
-    flex-wrap: wrap;
-}
-
-.input-row input,
-.input-row select {
-    padding: 12px;
-    border: 2px solid #e0e0e0;
-    border-radius: 8px;
-    font-size: 18px;
-    outline: none;
-    transition: border-color 0.2s;
+    width: 100%;
 }
 
 .input-row input {
-    flex: 2;
-    min-width: 120px;
+    flex: 1;
+    min-width: 0;
+    padding: 15px 10px;
+    background-color: #d4f0d4;
+    border: 3px dashed #ff3333;
+    border-radius: 15px;
+    color: #ff3333;
+    font-size: 28px;
+    font-family: 'Courier New', monospace;
+    text-align: center;
+    font-weight: bold;
+    outline: none;
 }
 
 .input-row select {
-    flex: 1;
-    min-width: 70px;
-    background-color: white;
+    width: 80px;
+    padding: 15px 5px;
+    background-color: #d4f0d4;
+    border: 3px dashed #ff3333;
+    border-radius: 15px;
+    color: #ff3333;
+    font-size: 28px;
+    font-family: 'Courier New', monospace;
+    text-align: center;
+    font-weight: bold;
+    outline: none;
     cursor: pointer;
-}
-
-.input-row input:focus,
-.input-row select:focus {
-    border-color: #2196F3;
-}
-
-.input-row input.error {
-    border-color: #f44336;
-    background-color: #ffebee;
 }
 
 button {
-    width: 100%;
-    padding: 16px;
-    background-color: #2196F3;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-size: 18px;
-    font-weight: 500;
+    width: 200px;
+    margin: 0 auto 25px auto;
+    display: block;
+    padding: 12px;
+    background-color: #d4f0d4;
+    border: 3px dashed #ff3333;
+    border-radius: 30px;
+    color: #ff3333;
+    font-size: 24px;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
     cursor: pointer;
-    transition: background-color 0.2s;
-    margin-bottom: 24px;
+    text-transform: lowercase;
 }
 
 button:hover {
-    background-color: #1976D2;
+    background-color: #ff3333;
+    color: #d4f0d4;
 }
 
-.history {
-    margin-bottom: 16px;
-    padding: 12px;
-    background-color: #fafafa;
-    border-radius: 8px;
-    font-size: 18px;
+.history-container {
+    border: 3px dashed #ff3333;
+    border-radius: 15px;
+    padding: 15px;
 }
 
 .history-item {
-    padding: 4px 0;
+    color: #ff3333;
+    font-size: 26px;
+    padding: 3px 0;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    opacity: 0.6;
+    text-align: left;
 }
 
-.history-item.dim {
-    color: #aaa;
-    font-weight: 300;
+.result {
+    color: #ff3333;
+    font-size: 30px;
+    font-weight: bold;
+    padding: 3px 0 0 0;
+    font-family: 'Courier New', monospace;
+    text-align: left;
 }
 
-.current-result {
-    padding: 16px;
-    background-color: #e3f2fd;
-    border-radius: 8px;
-    font-size: 24px;
-    font-weight: 500;
-    text-align: center;
-    border: 2px solid #2196F3;
+input.error {
+    background-color: #ffd0d0;
 }
 
 .error-message {
-    color: #f44336;
-    font-size: 14px;
-    margin-top: 8px;
+    color: #ff3333;
+    font-size: 20px;
     text-align: center;
-    min-height: 20px;
+    margin-top: 12px;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
 }
 
-@media (max-width: 400px) {
-    .calculator {
-        padding: 16px;
-    }
-    
-    .input-row {
-        flex-direction: column;
-    }
-    
-    .input-row input,
-    .input-row select {
-        width: 100%;
-    }
-    
-    .current-result {
-        font-size: 20px;
-    }
+::placeholder {
+    color: #ff3333;
+    opacity: 0.4;
+}
+
+input[type=number]::-webkit-inner-spin-button, 
+input[type=number]::-webkit-outer-spin-button { 
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type=number] {
+    -moz-appearance: textfield;
 }
