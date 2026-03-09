@@ -1,0 +1,114 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    min-height: 10vh;
+    display: flex;
+    background-color: #F0F0F0;
+}
+
+
+.calculator-container {
+    background-color: #BAFFC2;
+    border-radius: 10px;
+    min-height: 200px;
+    padding: 20px;
+    margin: 20px;
+    width: 65%;
+}
+
+
+.buttons-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-bottom: 20px;
+    align-items: center;
+}
+
+
+.operator-button,
+.calculate-button,
+.result-field {
+    background-color: #BAFFC2;
+    border: 1px dashed #FF0000;
+    border-radius: 10px;
+    color: #FF0100;
+    font-size: 20px;
+}
+
+
+.operand1,
+.operand2 {
+    background-color: #BAFFC2;
+    border: 1px dashed #FF0000;
+    border-radius: 10px;
+    color: #FF0100;
+    font-size: 20px;
+    flex: 1;
+    min-width: 150px;
+    padding: 10px 15px;
+}
+.operand1::placeholder,
+.operand2::placeholder {
+    color: #FF0100A0;
+}
+
+
+.calc-select {
+    width: 60px;
+    padding: 8px 5px;
+    text-align: left;
+}
+.calc-select option {
+    background-color: #BAFFC2;
+    color: #FF0100;
+}
+
+
+.calculate-button {
+    padding: 8px 35px;
+    font-size: 20px;
+    cursor: pointer;
+    width: auto;
+    display: block; 
+    margin: 0 auto 20px auto; 
+}
+
+
+.calculate-button:hover,
+.operator-button:hover,
+.operand1:hover,
+.operand2:hover {
+    border: 1px solid #FF0000;
+}
+
+
+.result-field {
+    padding: 15px;
+    min-height: 80px;
+    font-size: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.previous-result {
+    color: #FF0100A0;   
+}
+.result {
+    color: #FF0100;    
+}
+
+
+@media (max-width: 700px) {
+    .calculator-container {
+        width: 90%;
+    }
+    .calc-input {
+        min-width: 100%;
+    }
+}
