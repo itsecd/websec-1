@@ -1,0 +1,115 @@
+body {
+    margin: 25px;
+    font-family: Arial, sans-serif;
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.calculator {
+    background: #baffc2;
+    padding: 11px;
+    width: 600px;
+    max-width: 700px;
+    box-sizing: border-box;
+    border-radius: 15px;
+}
+
+.row {
+    display: flex;
+    gap: 21px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 33px;
+}
+
+input, select {
+    height: 35px;
+    font-size: 20px;
+    border: 2px dashed #ff0000;
+    border-radius: 10px;
+    background: #baffc2;
+    box-sizing: border-box;
+    color: black;
+}
+
+input {
+    width: 200px;
+    padding: 0 10px;
+}
+
+select {
+    width: 80px;
+    padding: 0 12px;
+    cursor: pointer;
+}
+
+input.error, select.error {
+    background: #ffebee;
+    border-color: #d32f2f;
+    border-style: solid;
+}
+
+button {
+    width: 161px;
+    height: 35px;
+    font-size: 20px;
+    border: 2px dashed #ff0000;
+    border-radius: 10px;
+    color: #ff0000;
+    background: transparent;
+    cursor: pointer;
+    display: block;
+    margin: 0 auto 27px auto;
+}
+
+.results {
+    border: 2px dashed #ff0000;
+    border-radius: 10px;
+    padding: 15px;
+    min-height: 100px;
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 20px;
+    background: #baffc2;
+}
+
+.history-item {
+    color: #999999;
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.current-result {
+    display: none;
+}
+
+.error-message {
+    color: #d32f2f;
+    font-size: 15px;
+    text-align: center;
+    margin: 10px 0;
+    min-height: 22px;
+    font-weight: bold;
+}
+
+@media (max-width: 650px) {
+    .calculator { width: 550px; }
+    input { width: 180px; }
+}
+
+@media (max-width: 550px) {
+    .calculator { width: 480px; }
+    input { width: 160px; font-size: 18px; }
+    select { width: 70px; font-size: 18px; }
+}
+
+@media (max-width: 480px) {
+    .calculator { width: 100%; padding: 10px; }
+    .row { gap: 5px; }
+    input { width: 140px; font-size: 16px; }
+    select { width: 60px; font-size: 16px; }
+    button { width: 140px; font-size: 18px; }
+}
