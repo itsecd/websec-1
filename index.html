@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="window">
+        <div class="row">
+            <input id="num1" class="input" type="text" placeholder="Число 1">
+
+            <select id="operation" class="select">
+                <option value="+">+</option>
+                <option value="-">-</option>
+                <option value="*">*</option>
+                <option value="/">/</option>
+            </select>
+
+            <input id="num2" class="input" type="text" placeholder="Число 2">
+        </div>
+
+        <button id="calcBtn" class="button">подсчитать</button>
+
+        <div id="resultBox" class="result">
+            <div class="new"></div>
+            <div class="old"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
