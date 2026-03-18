@@ -20,13 +20,8 @@ function clearErrors() {
 function validateInputs(value1, value2) {
     let isValid = true;
 
-    if (value1 === '') {
-        num1.classList.add('error');
-        isValid = false;
-    }
-
-    if (value2 === '') {
-        num2.classList.add('error');
+    if (value1 === '' || value2 === '') {
+        (value1 === '' ? num1 : num2).classList.add('error');
         isValid = false;
     }
 
@@ -49,20 +44,22 @@ function calculate(a, b, op) {
             break;
         case '/':
             if (b === 0) {
-                num2.classList.add('error');
                 error = true;
-            } else {
-                result = a / b;
+                break;
             }
+            result = a / b;
             break;
     }
 
     return { result, error };
 }
 
-function updateDisplay(operationString, hasError, errorMessage) {
+function updateDisplay(operationString, hasError, errorMessage, errorElement) {
     if (hasError) {
         currentResult.textContent = errorMessage;
+        if (errorElement) {
+            errorElement.classList.add('error');
+        }
         return;
     }
 
@@ -93,11 +90,11 @@ function handleCalculate() {
     const { result, error } = calculate(a, b, op);
 
     if (error) {
-        updateDisplay('', true, 'Ошибка: деление на ноль');
+        updateDisplay('', true, 'Ошибка: деление на ноль', num2);
         return;
     }
 
-    const operationString = value1 + ' ' + op + ' ' + value2 + ' = ' + result;
+    const operationString = `${value1} ${op} ${value2} = ${result}`;
 
     updateDisplay(operationString, false, '');
 }
