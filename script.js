@@ -7,15 +7,38 @@ document.addEventListener('DOMContentLoaded', () => {
     const resultDiv = document.getElementById('result');
     const errorDiv = document.getElementById('error');
 
-    calculateBtn.addEventListener('click', () => {
+    if (!num1Input || !num2Input || !operationSelect || !calculateBtn || !resultDiv || !errorDiv) {
+        console.error('Ошибка: не все элементы калькулятора найдены на странице');
+        const errorMessage = document.createElement('div');
+        errorMessage.style.color = 'red';
+        errorMessage.style.textAlign = 'center';
+        errorMessage.style.padding = '20px';
+        errorMessage.textContent = 'Ошибка загрузки калькулятора. Проверьте HTML-разметку.';
+        document.body.appendChild(errorMessage);
+        return; 
+    }
+
+    function showError(message) {
+        errorDiv.textContent = message;
+        errorDiv.style.display = 'block';
+        resultDiv.style.display = 'none';
+    }
+
+    function hideError() {
         errorDiv.textContent = '';
+        errorDiv.style.display = 'none';
+        resultDiv.style.display = 'flex';
+    }
+
+    calculateBtn.addEventListener('click', () => {
+        hideError();
 
         const val1 = num1Input.value.trim();
         const val2 = num2Input.value.trim();
         const op = operationSelect.value;
 
         if (val1 === '' || val2 === '') {
-            errorDiv.textContent = 'Ошибка: Пожалуйста, введите оба числа.';
+            showError('Ошибка: Пожалуйста, введите оба числа.');
             return;
         }
 
@@ -23,7 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const n2 = parseFloat(val2);
 
         if (isNaN(n1) || isNaN(n2)) {
-            errorDiv.textContent = 'Ошибка: Введите корректные числа (не буквы).';
+            showError('Ошибка: Введите корректные числа (не буквы).');
             return;
         }
 
@@ -42,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 break;
             case '/':
                 if (n2 === 0) {
-                    errorDiv.textContent = 'Ошибка: На ноль делить нельзя!';
+                    showError('Ошибка: На ноль делить нельзя!');
                     hasError = true;
                 } else {
                     result = n1 / n2;
@@ -64,10 +87,14 @@ document.addEventListener('DOMContentLoaded', () => {
             newResultDiv.textContent = `${n1} ${op} ${n2} = ${formattedResult}`;
             
             resultDiv.appendChild(newResultDiv);
-            resultDiv.style.display = 'flex';
         }
     });
 
-    num1Input.addEventListener('input', () => errorDiv.textContent = '');
-    num2Input.addEventListener('input', () => errorDiv.textContent = '');
+    num1Input.addEventListener('input', () => {
+        hideError();
+    });
+    
+    num2Input.addEventListener('input', () => {
+        hideError();
+    });
 });
