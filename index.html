@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Калькулятор</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="calculator">
+    <h1>Калькулятор</h1>
+
+    <form id="calculator-form" novalidate>
+      <p>
+        <label for="first-number">Первое число:</label>
+        <input id="first-number" type="text" autocomplete="off">
+      </p>
+      <p class="error" id="first-number-error"></p>
+
+      <p>
+        <label for="operation">Операция:</label>
+        <select id="operation">
+          <option value="+">+</option>
+          <option value="-">-</option>
+          <option value="*">*</option>
+          <option value="/">/</option>
+        </select>
+      </p>
+
+      <p>
+        <label for="second-number">Второе число:</label>
+        <input id="second-number" type="text" autocomplete="off">
+      </p>
+      <p class="error" id="second-number-error"></p>
+
+      <p>
+        <button type="submit">Посчитать</button>
+      </p>
+      <p class="error" id="form-message"></p>
+
+      <p>
+        <strong>Результат:</strong>
+        <span id="result-output">0</span>
+      </p>
+    </form>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
