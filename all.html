@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор — Лабораторная №1</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f0f0f0;
+            font-family: 'Calibri', sans-serif;
+            position: relative;
+        }
+
+        .calc {
+            width: 546px;
+            height: 239px;
+            margin: 17px 0 0 25px;
+            background-color: #baffc2;
+            border-radius: 10px;
+            border: none;
+        }
+
+        .calc__row {
+            padding: 13px 0 0 11px;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Общие стили для полей и селекта */
+        .calc__input,
+        .calc__select {
+            height: 35px;
+            border: 1px dashed #ff0000;
+            border-radius: 10px;
+            background-color: #baffc2;
+            font-size: 18px;
+            font-family: inherit;
+            outline: none;
+            color: #ff0000;
+        }
+
+        .calc__input:focus,
+        .calc__select:focus {
+            border: 1px dashed #ff0000;
+        }
+
+        /* Убираем стрелочки у number (Chrome, Safari) */
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+
+        .calc__input--first {
+            width: 200px;
+            margin-right: 21px;
+            padding: 9px 0 10px 13px;
+        }
+
+        /* Обёртка для кастомной стрелки */
+        .calc__select-wrapper {
+            position: relative;
+            margin-right: 22px;
+        }
+
+        .calc__select {
+            width: 80px;
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            padding: 6px 55px 10px 13px;
+            background-color: #baffc2;
+            cursor: pointer;
+        }
+
+        /* Кастомная стрелка вместо */
+        .calc__select-wrapper::after {
+            content: "";
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 0;
+            height: 0;
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-top: 8px solid #ff0000;
+            pointer-events: none;
+        }
+
+        .calc__input--second {
+            width: 200px;
+            padding: 9px 0 10px 13px;
+        }
+
+        /* Кнопка */
+        .calc__button {
+            width: 161px;
+            height: 35px;
+            margin-left: 189px;
+            margin-top: 33px;
+            margin-bottom: 27px;
+            border: 1px dashed #ff0000;
+            border-radius: 10px;
+            background-color: #baffc2;
+            color: #ff0000;
+            font-size: 16px;
+            font-family: inherit;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-transform: lowercase;
+            padding: 0;
+            outline: none;
+        }
+
+        /* Блок результата */
+        .calc__result {
+            margin: 0 13px 15px 10px;
+            height: 81px;
+            border: 1px dashed #ff0000;
+            border-radius: 10px;
+            background-color: #baffc2;
+            padding: 15px 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            overflow: hidden;
+        }
+
+        .calc__history {
+            font-size: 18px;
+            color: rgba(255, 0, 0, 0.4);  /* бледный */
+            text-align: left;
+            margin-bottom: 7px;
+            line-height: 1.2;
+        }
+
+        .calc__current {
+            font-size: 18px;
+            color: #ff0000;
+            text-align: left;
+            line-height: 1.2;
+        }
+
+        /* Всплывающая ошибка */
+        .error-tooltip {
+            position: fixed;
+            background-color: #fff0f0;
+            border: none;
+            border-radius: 5px;
+            padding: 4px 8px;
+            color: #ff0000;
+            font-weight: bold;
+            font-size: 12px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            display: none;
+            z-index: 1000;
+            max-width: 200px;
+            font-family: 'Calibri', sans-serif;
+            pointer-events: none;
+            white-space: normal;
+            line-height: 1.3;
+        }
+
+        /* Подсветка ошибочного поля */
+        .calc__input.error,
+        .calc__select.error {
+            border: 2px solid #ff0000;
+            background-color: #ffe0e0;
+        }
+
+        /* Адаптивность — мобильная версия */
+        @media (max-width: 600px) {
+            .calc {
+                width: 223px;
+                height: auto;
+                margin: 17px auto 0;
+                padding-bottom: 15px;
+            }
+
+            .calc__row {
+                display: block;
+                padding: 13px 0 0 0;
+                text-align: center;
+            }
+
+            .calc__input--first,
+            .calc__select-wrapper,
+            .calc__input--second {
+                display: block;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .calc__input--first {
+                margin-bottom: 14px;
+            }
+
+            .calc__select-wrapper {
+                margin-bottom: 13px;
+            }
+
+            .calc__select {
+                width: 80px;
+            }
+
+            .calc__input--second {
+                margin-bottom: 16px;
+            }
+
+            .calc__button {
+                margin: 0 auto 15px auto;
+            }
+
+            .calc__result {
+                height: auto;
+                min-height: 81px;
+                overflow: visible;
+                margin-bottom: 0;
+            }
+
+            .calc__history,
+            .calc__current {
+                white-space: normal;
+                word-wrap: break-word;
+                word-break: break-word;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="calc">
+        <div class="calc__row">
+            <input type="number" id="first" class="calc__input calc__input--first" placeholder="123">
+            <div class="calc__select-wrapper">
+                <select id="operator" class="calc__select">
+                    <option value="add">+</option>
+                    <option value="subtract">-</option>
+                    <option value="multiply">*</option>
+                    <option value="divide">/</option>
+                </select>
+            </div>
+            <input type="number" id="second" class="calc__input calc__input--second" placeholder="567">
+        </div>
+        
+        <button id="calcBtn" class="calc__button">подсчитать</button>
+        
+        <div id="resultBox" class="calc__result">
+            <div class="calc__history" id="historyLine"></div>
+            <div class="calc__current" id="currentLine"></div>
+        </div>
+    </div>
+    
+    <div id="errorTooltip" class="error-tooltip"></div>
+    
+    <script>
+        (function() {
+            "use strict";
+
+            // Элементы DOM
+            const firstInput = document.getElementById('first');
+            const secondInput = document.getElementById('second');
+            const operatorSelect = document.getElementById('operator');
+            const calcBtn = document.getElementById('calcBtn');
+            const historyLine = document.getElementById('historyLine');
+            const currentLine = document.getElementById('currentLine');
+            const errorTooltip = document.getElementById('errorTooltip');
+
+            let previousExpression = ''; // храним одну предыдущую операцию (как в примере)
+
+            // Функция показа всплывающей ошибки
+            function showError(message, field) {
+                // Снимаем подсветку с обоих полей
+                firstInput.classList.remove('error');
+                secondInput.classList.remove('error');
+                
+                // Подсвечиваем нужное поле
+                field.classList.add('error');
+                
+                // Позиционируем подсказку
+                const rect = field.getBoundingClientRect();
+                errorTooltip.style.top = (rect.bottom + window.scrollY + 5) + 'px';
+                errorTooltip.style.left = (rect.left + window.scrollX) + 'px';
+                errorTooltip.textContent = message;
+                errorTooltip.style.display = 'block';
+                
+                // Автоматически скрываем через 3 секунды
+                setTimeout(() => {
+                    errorTooltip.style.display = 'none';
+                }, 3000);
+            }
+
+            // Очистка ошибок
+            function clearErrors() {
+                firstInput.classList.remove('error');
+                secondInput.classList.remove('error');
+                errorTooltip.style.display = 'none';
+            }
+
+            // Получение чисел с валидацией
+            function getNumbers() {
+                const val1 = firstInput.value.trim();
+                const val2 = secondInput.value.trim();
+                
+                if (val1 === '') {
+                    showError('Введите первое число', firstInput);
+                    return null;
+                }
+                if (val2 === '') {
+                    showError('Введите второе число', secondInput);
+                    return null;
+                }
+                
+                const num1 = parseFloat(val1);
+                const num2 = parseFloat(val2);
+                
+                if (isNaN(num1)) {
+                    showError('Первое число должно быть числом', firstInput);
+                    return null;
+                }
+                if (isNaN(num2)) {
+                    showError('Второе число должно быть числом', secondInput);
+                    return null;
+                }
+                
+                return { num1, num2 };
+            }
+
+            // Вычисление результата
+            function compute(num1, num2, operator) {
+                switch (operator) {
+                    case 'add':    return num1 + num2;
+                    case 'subtract': return num1 - num2;
+                    case 'multiply': return num1 * num2;
+                    case 'divide':   return num1 / num2;
+                    default:         return NaN;
+                }
+            }
+
+            // Обработчик клика по кнопке
+            function onCalculate() {
+                clearErrors();
+                
+                const numbers = getNumbers();
+                if (!numbers) return;
+                
+                const { num1, num2 } = numbers;
+                const operator = operatorSelect.value;
+                
+                // Проверка деления на ноль
+                if (operator === 'divide' && num2 === 0) {
+                    showError('На ноль делить нельзя', secondInput);
+                    return;
+                }
+                
+                const result = compute(num1, num2, operator);
+                
+                if (isNaN(result)) {
+                    showError('Ошибка при вычислении', firstInput);
+                    return;
+                }
+                
+                // Округление до разумного количества знаков
+                const rounded = Math.round(result * 1e10) / 1e10;
+                
+                // Определение символа операции для отображения
+                let symbol;
+                if (operator === 'add') symbol = '+';
+                else if (operator === 'subtract') symbol = '-';
+                else if (operator === 'multiply') symbol = '*';
+                else if (operator === 'divide') symbol = '/';
+                
+                // Формирование строки в зависимости от ширины экрана
+                const isMobile = window.innerWidth <= 600;
+                let currentString;
+                if (isMobile) {
+                    currentString = `${num1}<br>${symbol}<br>${num2}<br>= ${rounded}`;
+                } else {
+                    currentString = `${num1} ${symbol} ${num2} = ${rounded}`;
+                }
+                
+                // Обновление истории и текущего результата
+                historyLine.innerHTML = previousExpression;
+                currentLine.innerHTML = currentString;
+                
+                // Сохраняем текущее выражение как предыдущее для следующего раза
+                previousExpression = currentString;
+            }
+
+            // Сброс подсветки при вводе
+            function onInput() {
+                this.classList.remove('error');
+                if (!firstInput.classList.contains('error') && !secondInput.classList.contains('error')) {
+                    errorTooltip.style.display = 'none';
+                }
+            }
+
+            // Обработка Enter
+            function onKeyPress(e) {
+                if (e.key === 'Enter') {
+                    calcBtn.click();
+                }
+            }
+
+            // Привязка событий
+            calcBtn.addEventListener('click', onCalculate);
+            
+            firstInput.addEventListener('input', onInput);
+            secondInput.addEventListener('input', onInput);
+            
+            firstInput.addEventListener('keydown', onKeyPress);
+            secondInput.addEventListener('keydown', onKeyPress);
+
+            // При фокусе также убираем ошибку
+            firstInput.addEventListener('focus', function() {
+                this.classList.remove('error');
+                errorTooltip.style.display = 'none';
+            });
+            secondInput.addEventListener('focus', function() {
+                this.classList.remove('error');
+                errorTooltip.style.display = 'none';
+            });
+
+        })();
+    </script>
+</body>
+</html>

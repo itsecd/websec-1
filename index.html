@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор — Лаб. 1</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="calc">
+        <div class="calc__row">
+            <input type="number" id="first" class=".calc__input calc__input--first" placeholder="123">
+            <div class="calc__select-wrapper">
+                <select id="operator" class="calc__select">
+                    <option value="add">+</option>
+                    <option value="subtract">-</option>
+                    <option value="multiply">*</option>
+                    <option value="divide">/</option>
+                </select>
+            </div>
+            <input type="number" id="second" class="calc__input calc__input--second" placeholder="567">
+        </div>
+        
+        <button id="calcBtn" class=".calc__button">подсчитать</button>
+        
+        <div id="resultBox" class="calc__result">
+            <div class="calc__history" id="historyLine"></div>
+            <div class="calc__current" id="currentLine"></div>
+        </div>
+    </div>
+    
+    <div id="errorTooltip" class="error-tooltip"></div>
+    
+    <script src="./script.js"></script>
+</body>
+</html>
