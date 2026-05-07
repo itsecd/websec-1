@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WebSec 1. Калькулятор</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="page">
+    <section class="calculator" aria-labelledby="calculatorTitle">
+      <h1 id="calculatorTitle" class="visually-hidden">Калькулятор</h1>
+
+      <div class="input-row">
+        <div class="field">
+          <input id="leftValue" class="calc-input" type="text" inputmode="decimal" autocomplete="off" value="123" aria-describedby="leftError">
+          <p id="leftError" class="error-message"></p>
+        </div>
+
+        <label class="operation-field" aria-label="Операция">
+          <select id="operation" class="operation-select">
+            <option value="+">+</option>
+            <option value="-">-</option>
+            <option value="*">*</option>
+            <option value="/">/</option>
+          </select>
+          <span class="operation-arrow" aria-hidden="true"></span>
+        </label>
+
+        <div class="field">
+          <input id="rightValue" class="calc-input" type="text" inputmode="decimal" autocomplete="off" value="567" aria-describedby="rightError">
+          <p id="rightError" class="error-message"></p>
+        </div>
+      </div>
+
+      <button id="calculateButton" class="calculate-button" type="button">Подсчитать</button>
+
+      <p id="formMessage" class="form-message" role="alert"></p>
+
+      <section id="resultBox" class="result-box" aria-live="polite" aria-label="Результаты вычислений"></section>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
